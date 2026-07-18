@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: '"Nunito Sans"', system-ui, sans-serif;
+  color: #f1edf7;
+  background: #171426;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The twilight sky: deep indigo overhead easing to a warm horizon glow */
+.sky {
+  background:
+    radial-gradient(120% 80% at 50% 118%, rgba(232, 168, 124, 0.28) 0%, rgba(232, 168, 124, 0) 45%),
+    radial-gradient(90% 60% at 15% 0%, rgba(120, 90, 180, 0.22) 0%, rgba(120, 90, 180, 0) 55%),
+    linear-gradient(180deg, #171426 0%, #201738 42%, #2c2046 78%, #3a2a4e 100%);
+}
+
+/* Faint stars scattered across the upper sky */
+.stars::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 28% 9%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 47% 22%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 66% 12%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 82% 26%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 91% 8%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 38% 31%, rgba(255, 255, 255, 0.3), transparent);
+  opacity: 0.7;
+}
+
+/* Frosted-glass surface used for cards, modals, controls */
+.pane {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*:focus-visible {
+  outline: 2px solid #e8a87c;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
